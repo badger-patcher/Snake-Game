@@ -4,11 +4,24 @@ Snake::Snake(int l_blockSize)
 {
     m_size = l_blockSize;
     m_bodyRect.setSize(sf::Vector2f(m_size - 1, m_size - 1));
-    Reset();
+    ResetBody();
 }
 Snake::~Snake(){}
 
-void Snake::Reset()
+void Snake::HandleLoss()
+{
+    --m_lives;
+
+    if (m_lives < 0)
+    {
+        m_lives = 3;
+        m_score = 0;
+    }
+
+    ResetBody();
+}
+
+void Snake::ResetBody()
 {
     m_snakeBody.clear();
 
@@ -17,10 +30,6 @@ void Snake::Reset()
     m_snakeBody.push_back(SnakeSegment(5,5));
 
     SetDirection(SnakeSegment::Direction::None); // Start off still
-
-    //m_speed = 15;
-    m_lives = 3;
-    m_score = 0;
     m_lost = false;
 }
 
@@ -52,7 +61,7 @@ sf::Vector2i Snake::GetPosition()
 int Snake::GetLives() { return m_lives; }
 int Snake::GetScore() { return m_score; }
 
-void Snake::IncreaseScore() { m_score += 10; }
+void Snake::IncreaseScore() { m_score += 1; }
 bool Snake::HasLost() { return m_lost; }
 void Snake::Lose() { m_lost = true; }
 void Snake::ToggleLost() { m_lost = !m_lost; }
@@ -154,7 +163,7 @@ void Snake::Render(sf::RenderWindow& l_window)
     l_window.draw(m_bodyRect);
 
     m_bodyRect.setFillColor(sf::Color::Green);
-    for(auto itr = m_snakeBody.begin() + 1; itr != m_snakeBody.end(); ++itr)
+    for(auto itr = head + 1; itr != m_snakeBody.end(); ++itr)
     {
         m_bodyRect.setPosition(sf::Vector2f(itr->position) * float(m_size));
         l_window.draw(m_bodyRect);

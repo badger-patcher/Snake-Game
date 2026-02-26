@@ -6,9 +6,21 @@ Game::Game()
   m_world(m_window.GetWindowSize()),
   m_snake(m_world.GetBlockSize())
 {
+    auto winSize = m_window.GetWindowSize();
+    m_textbox.Setup(5, 14, 350, sf::Vector2f(winSize.x - 350, 0));
+    m_textbox.Add("Seeded PRNG with:" + std::to_string(time(NULL)));
 }
 
 Game::~Game() {}
+
+void Game::UpdateHUD()
+{
+    m_textbox.SetLines({
+        "Score : " + std::to_string(m_snake.GetScore()),
+        "Lives : " + std::to_string(m_snake.GetLives()),
+        "Speed : " + std::to_string(m_snake.GetSpeed())
+    });
+}
 
 void Game::Update()
 {
@@ -21,9 +33,10 @@ void Game::Update()
     {
         m_snake.Tick();
         m_world.Update(m_snake);
+        Game::UpdateHUD();
         m_elapsed -= timestep;
         if (m_snake.HasLost())
-            m_snake.Reset();
+            m_snake.HandleLoss();
     }
 }
 
@@ -33,6 +46,7 @@ void Game::Render()
     // Render here.
     m_world.Render(m_window.GetRenderWindow());
     m_snake.Render(m_window.GetRenderWindow());
+    m_textbox.Render(m_window.GetRenderWindow());
 
     m_window.EndDraw();
 }

@@ -19,8 +19,8 @@ struct SnakeSegment
 class Snake
 {
     private:
-        int m_lives; // Lives
-        int m_score; // Score
+        int m_lives {3}; // Lives
+        int m_score {0}; // Score
         int m_speed = 15; // Speed
         bool m_lost; // Losing state
         sf::RectangleShape m_bodyRect; // shape used in rendering
@@ -47,7 +47,8 @@ class Snake
         void ToggleLost();
 
         void Extend(); // Grow the snake
-        void Reset(); // Reset to starting position
+        void ResetBody();
+        void HandleLoss(); // Reset to starting position
 
         void Move(); // Movement method
         void Tick(); // Update method

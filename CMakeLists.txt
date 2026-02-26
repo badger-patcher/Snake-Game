@@ -21,6 +21,7 @@ add_executable(snake_game
     src/Game.cpp
     src/Window.cpp
     src/main.cpp
+    src/Textbox.cpp
     # Add any other .cpp files you create here
 )
 

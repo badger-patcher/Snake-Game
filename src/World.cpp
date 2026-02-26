@@ -76,7 +76,6 @@ void World::Update(Snake& l_player)
        l_player.GetPosition().y >= gridSize_y - 1)
     {
         l_player.Lose();
-         RespawnApple();
     }
 }
 
